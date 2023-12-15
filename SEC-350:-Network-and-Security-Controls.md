@@ -1,6 +1,8 @@
 ## What was this class about?
 ## What did I learn from this class?
 
+### [SEC-350 Repository](https://github.com/squatchulator/SEC-350)
+
 ### Labs
 - [[Lab 1.1: Routing and DMZ]]
 - [[Lab 2.1: Standardizing on Timezone]]
