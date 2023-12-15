@@ -1,6 +1,6 @@
-What was this class about?
+## What was this class about?
 
-What did I learn from this class?
+## What did I learn from this class?
 
 - [[Lab 01: Certificate Authority in Apache]]
 - [[Lab 02: Configuring HTTPS in Apache]]
