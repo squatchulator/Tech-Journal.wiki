@@ -1,5 +1,3 @@
-Welcome to the Tech-Journal wiki!
-
 ## Junior Year
 ### Fall 2022
 - [[NET-150: Networking Fundamentals]]
