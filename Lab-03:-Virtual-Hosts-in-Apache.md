@@ -6,16 +6,18 @@ Set up Apache for Virtual Hosts
      * To test, make a `index.html` file with some text in it.
 * `nano /etc/httpd/conf.d/test.conf`
      * Add the following:
-     * `<VirtualHost *:80>`
-          * `DocumentRoot "/var/www/vhosts/test/html`
-          * `ServerName test.com`
-          * `ServerAlias www.test.com`
-          * `<Directory /var/www/vhosts/test/html>`
-               * `AllowOverride All`
-               * `Options Indexes FollowSymLinks`
-               * `Require all granted`
-          * `</Directory>`
-     * `</VirtualHost>`
+```
+      <VirtualHost *:80>
+           DocumentRoot "/var/www/vhosts/test/html
+             ServerName test.com
+             ServerAlias www.test.com
+             <Directory /var/www/vhosts/test/html>
+                  AllowOverride All
+                  Options Indexes FollowSymLinks
+                  Require all granted
+             </Directory>
+        </VirtualHost>
+```
 * Restart apache
 
 Set up Second Virtual Host:
