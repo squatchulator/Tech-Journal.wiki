@@ -15,7 +15,7 @@ This is a special file in Linux that allows bash to open a tcp connection using 
 
 
 
-> portscanner.sh (also accessable [here](https://github.com/squatchulator/SEC-335/blob/master/Week%202/portscanner.sh))
+> portscanner.sh
 ```
 #!/bin/bash
 
