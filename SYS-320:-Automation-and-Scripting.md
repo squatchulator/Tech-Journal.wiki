@@ -14,4 +14,3 @@
 - [[Lab 12: Powershell and SSH]]
 - [[Lab 13: Parsing Threat Intell (pt. 2)]]
 - [[Lab 14: SSH Prompt]]
-- [[Lab 15: Parsing List of Threat Intell Sources]]
