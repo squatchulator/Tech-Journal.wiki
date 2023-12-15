@@ -14,7 +14,7 @@
 - [[Lab 11.1: Zeek]]
 - [[Lab 14.1: Snort]]
 ### Activities
-- [[Activity 2.1: Host Discovery
+- [[Activity 2.1: Host Discovery]]
 ### Projects
 - [[Project 1: OSQuery]]
 - [[Project 2: Remote Access]]
