@@ -1,4 +1,7 @@
 ## What was this class about?
 ## What did I learn from this class?
 
+[Network Assignments](https://docs.google.com/spreadsheets/d/1LUMpmYONqyubdVlXP8V1MokGXdhnETNVgx-C9QFshJs/edit#gid=0)
+[Default Passwords](https://docs.google.com/document/d/1h97gchVRnHQyo4mL3GtkHYTuKJqeFtwbqCwcLnZ1Reo/edit#heading=h.m87nwp9nkyur)
+
 - [[Lab 0: blasldlsdsd]]
