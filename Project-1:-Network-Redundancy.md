@@ -12,3 +12,5 @@
 3. Workstations
   - IP addresses
   - Hostnames
+4. Web Server - Apache
+5. SSH MFA on Web01 (Google Auth)
