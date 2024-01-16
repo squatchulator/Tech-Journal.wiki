@@ -5,4 +5,6 @@
 
 [Default Passwords](https://docs.google.com/document/d/1h97gchVRnHQyo4mL3GtkHYTuKJqeFtwbqCwcLnZ1Reo/edit#heading=h.m87nwp9nkyur)
 
+[[VyOS Configurations]]
+
 - [[Project 1: Network Redundancy]]
