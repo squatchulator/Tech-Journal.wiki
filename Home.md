@@ -15,3 +15,6 @@
 - [[SEC-335: Ethical Hacking and Pentesting]]
 
 ### Spring 2024
+- [[SEC-440: Systems Security]]
+- [[SYS-265: System Administration II]]
+- [[SYS-480: Advanced DevOps]]
