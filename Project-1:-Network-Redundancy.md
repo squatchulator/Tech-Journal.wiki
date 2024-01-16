@@ -29,3 +29,16 @@ commit
 save
 
 ```
+VyOS2 Commands
+```
+configure
+set system host-name vyos2-miles
+set interfaces ethernet eth0 description SEC440-WAN
+set interfaces ethernet eth1 description MILES-LAN
+set interfaces ethernet eth2 description MILES-OPT
+set interfaces ethernet eth0 address 10.0.17.72/24
+set interfaces ethernet eth1 address 10.0.5.3/24
+set interfaces ethernet eth2 address 10.0.6.6/24
+commit
+save
+```
