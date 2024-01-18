@@ -81,3 +81,5 @@ save
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/97e133e3-e741-4b13-b5a4-f1e7886d53ce)
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/12218f6c-cafd-494d-ad66-415fd42bbbec)
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/107fb13c-2c7e-4a8d-9f68-c7fb52d5c3df)
+
+- Boot the new VM up. Do a minimal installation when it loads up, erase disk and install, and create an account.
