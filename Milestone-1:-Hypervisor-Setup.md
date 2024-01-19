@@ -83,3 +83,9 @@ save
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/107fb13c-2c7e-4a8d-9f68-c7fb52d5c3df)
 
 - Boot the new VM up. Do a minimal installation when it loads up, erase disk and install, and create an account.
+- On the desktop, download [this](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh) file using wget. Run the script as root when you finish. We can now shut the system down.
+- Edit the VM's settings and remove the CD ROM if you haven't done so already. 
+- Take a snapshot and name it "Base", and go back into the settings. Put it on the 480-WAN network, save, and boot it up again.
+- Edit the wired connection settings. Set IPv4 method to manual, add the address 10.0.17.100/24 with a gateway of 10.0.17.2, DNS server of 10.0.17.2, and the serch domain 480.local. After this point, you should be able to do all of the following:
+![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/690b774c-80a5-4b54-90fc-cb58196076e0)
+ 
