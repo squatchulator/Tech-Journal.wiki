@@ -2,6 +2,7 @@
 ## What did I learn from this class?
 
 [Network Assignments](https://docs.google.com/spreadsheets/d/1j3fPE1DpI9HczomyLNARt-2pDHA-aWGn3rFPa9kwmzM/edit#gid=0)
+
 [[VyOS Configurations]]
 ## Network Diagram
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/38243325-8fa3-4d3e-b33e-1b7470c1129d)
