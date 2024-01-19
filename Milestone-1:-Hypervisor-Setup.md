@@ -87,5 +87,6 @@ save
 - Edit the VM's settings and remove the CD ROM if you haven't done so already. 
 - Take a snapshot and name it "Base", and go back into the settings. Put it on the 480-WAN network, save, and boot it up again.
 - Edit the wired connection settings. Set IPv4 method to manual, add the address 10.0.17.100/24 with a gateway of 10.0.17.2, DNS server of 10.0.17.2, and the serch domain 480.local. After this point, you should be able to do all of the following:
+
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/690b774c-80a5-4b54-90fc-cb58196076e0)
  
