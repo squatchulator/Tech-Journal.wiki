@@ -54,7 +54,8 @@ poweroff
 - Run the following commands:
 ```
 configure
-set system host-name 480-fwdelete interfaces ethernet eth0 address dhcp
+set system host-name 480-fw
+delete interfaces ethernet eth0 address dhcp
 set interfaces ethernet eth0 address (your_"vyos-480x eth0"_address)/24
 set protocols static route 0.0.0.0/0 next-hop 192.168.7.250
 set interfaces ethernet eth0 description CYBERLAB
