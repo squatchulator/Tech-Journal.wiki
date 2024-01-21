@@ -38,7 +38,7 @@
 configure
 show interfaces
 delete interfaces ethernet eth0 hw-id
-delete interfaces ethernet eth1 hw-id
+delete interfaces etherneteth1 hw-id
 commit
 save
 set interfaces ethernet eth0 address dhcp
@@ -54,7 +54,7 @@ poweroff
 - Run the following commands:
 ```
 configure
-delete interfaces ethernet eth0 address dhcp
+set system host-name 480-fwdelete interfaces ethernet eth0 address dhcp
 set interfaces ethernet eth0 address (your_"vyos-480x eth0"_address)/24
 set protocols static route 0.0.0.0/0 next-hop 192.168.7.250
 set interfaces ethernet eth0 description CYBERLAB
@@ -68,7 +68,6 @@ set service dns forwarding system
 set nat source rule 10 source address 10.0.17.0/24
 set nat source rule 10 outbound-interface eth0
 set nat source rule 10 translation address masquerade
-set system host-name 480-fw
 commit
 save
 ```
