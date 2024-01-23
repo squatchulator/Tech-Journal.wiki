@@ -1,5 +1,9 @@
 # Project 1: Network Redundancy
 > 
+## Network
+![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/3d2ccb99-a10f-41b6-9248-6d49352cb321)
+
+
 
 1. Update net adapters + boot VMs
 2. VyOS
