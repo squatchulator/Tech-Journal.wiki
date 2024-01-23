@@ -7,18 +7,6 @@
 
 1. Update net adapters + boot VMs
 2. VyOS
-  - IP Addresses
-  - Hostname
-  - DNS + DNS Forwarding
-  - Default Route
-  - NAT (so LAN can get out)
-  - Port Forwarding (80 + 22 to web01)
-3. Workstations
-  - IP addresses
-  - Hostnames
-4. Web Server - Apache
-5. SSH MFA on Web01 (Google Auth)
-
 VyOS1 Commands
 ```
 configure
@@ -58,3 +46,8 @@ set system name-server 10.0.17.2
 commit
 save
 ```
+3. Workstations
+Web01:
+  - Boot the VM, and run `nmtui` to change the network settings. Set the IP configuration to manual. Correspond the networking information with the diagram above.
+4. Web Server - Apache
+5. SSH MFA on Web01 (Google Auth)
