@@ -2,3 +2,4 @@
 ## What did I learn from this class?
 
 WAN IP: 10.0.17.102
+- [[Lab 00: Routing and Windows]]
