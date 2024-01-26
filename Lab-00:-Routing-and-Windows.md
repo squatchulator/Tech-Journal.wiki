@@ -14,3 +14,23 @@ Boot the system up. Make the adapter names em0 and em1 respectively.
 - Go to http://10.0.5.2 to set up the firewall now. 
 - Set the hostname to fw01-firstname, domnain to firstname.local, primary DNS to 8.8.8.8, unckeck block RFC1918, and finish. You should be able to ping the internet now.
 ## Ad01
+- Set this to be on the LAN network before booting!
+- Once it boots, it'll ask for a password change. After doing this and getting to a terminal, type `sconfig` to bring up to configuration menu. 
+- Set the IP to 10.0.5.5/24, with a gateway and DNS of 10.0.5.2. Make sure to set the hostname to ad01-firstname as well. It will need to reboot.
+- Now run the following:
+```
+Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+Install-ADDSForest -DomainName firstname.local
+```
+## Mgmt01
+- On this machine, open up an administrator powershell window. Enter `sconfig` again to change the network settings. You can also just do this manually in network and sharing center since this is a GUI version of Windows Server 2019.
+- Set the IP to 10.0.5.10/24 with a gateway of 10.0.5.2 and DNS of 10.0.5.5. Set the hostname to mgmt01-firstname and join it to the firstname.local domain now. Reboot the system when prompted, and when logging back in log in as the user "Administrator" on the new domain with the password you created for Ad01.
+- Open up Server Manager and in Tools, Add Roles and Features. Install the following:
+  - ADDS and AD LDS
+  - DHCP Server Tools
+  - DNS Server Tools
+  - File Services Tools
+- Add Ad01 as one of the managed servers as well in Server Manager.
+- Open Active Directory Users and Computers and under the Users tree, create two named users called "first.last" and "first.last-adm" - add the .adm account to the Domain Admins group. 
+- Open DNS Manager and create a new reverse lookup zone for 10.0.5. Now in forward lookup zones, create a zone called "first.last" and add a new A record for fw01-firstname. Make sure that you check the box to create a matching PTR record. Go back into reverse lookup zones and add PTR records for ad01 (10.0.5.5) and mgmt01 (10.0.5.10). 
+- Log out and you should now be able to log in as the -adm user you created!
