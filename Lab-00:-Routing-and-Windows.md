@@ -3,8 +3,11 @@
 ### 3 Terms I found Confusing
 - This course mostly repeats everything we did in SYS255 so far so there isn't really much that's too confusing about our environment yet. 
 1. sconfig Telematry settings
+  - It seems like this is used for system monitoring. It collects data on the system for diagnostic purposes. https://www.thewindowsclub.com/windows-10-telemetry 
 2. Server Manager Hyper-V management tools
+  - Looks like you can manage Hyper-V hosts via Windows Server manager, which is pretty cool. Would be interested to explore this a little more and try this out as opposed to VCenter and Proxmox. https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/remotely-manage-hyper-v-hosts#manage-hyper-v-on-a-local-computer
 3. Reverse DNS zone name format
+  - One thing I've been confused on since 255 is why the DNS reverse lookup zones are formatted with the "in-addr.arpa" format at the end. According to this website, it is the reverse entry for the top level domain of the internet used specifically for reverse lookups. https://networkengineering.stackexchange.com/questions/23318/dns-resolutionbackwards-ip-address-in-addr-arpa
 ## Fw01
 - This is a PfSense router which means we can web manage it after initial setup. 
 - Before boot, make the first network adapter set to the WAN and the second to our LAN. 
