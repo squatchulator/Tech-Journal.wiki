@@ -1,5 +1,10 @@
 # Lab 00: Routing and Windows
 
+### 3 Terms I found Confusing
+- This course mostly repeats everything we did in SYS255 so far so there isn't really much that's too confusing about our environment yet. 
+1. sconfig Telematry settings
+2. Server Manager Hyper-V management tools
+3. Reverse DNS zone name format
 ## Fw01
 - This is a PfSense router which means we can web manage it after initial setup. 
 - Before boot, make the first network adapter set to the WAN and the second to our LAN. 
