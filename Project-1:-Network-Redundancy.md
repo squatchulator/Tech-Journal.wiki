@@ -42,6 +42,7 @@ set nat source rule 10 translation address masquerade
 set service dns forwarding allow-from 10.0.5.0/24
 set service dns forwarding listen-address 10.0.5.1
 set service dns forwarding system
+set service ssh listen-address 0.0.0.0
 set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
 set system name-server 10.0.17.2
 
@@ -98,6 +99,7 @@ set nat source rule 10 translation address masquerade
 set service dns forwarding allow-from 10.0.5.0/24
 set service dns forwarding listen-address 10.0.5.1
 set service dns forwarding system
+set service ssh listen-address 0.0.0.0
 set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
 set system name-server 10.0.17.2
 
@@ -119,7 +121,7 @@ save
 ```
 3. Workstations
 ### Web01:
-  - Boot the VM, and run `nmtui` to change the network settings. Set the IP configuration to manual. Correspond the networking information with the diagram above.
+  - Boot the VM, and run `nmtui` to change the network settings. Set the IP configuration to manual. Correspond the networking information with the diagram above. Gateway and DNS are 10.0.17.2.
 ### xUbuntu-WAN
 - Boot the VM and log into champuser. Run `sudo adduser <new user>` and go through the user creation process. Then, run `sudo usermod -aG sudo <new user>. Now, log out and log into your new account. Run `sudo deluser champuser` to delete the default user. You may need to kill a process in order to do so.
 - Go to networking and enter the networking information associated with this box. The gateway and DNS will just be `10.0.17.2`, but you have a unique IP for this box.
@@ -130,6 +132,12 @@ sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noa
 sudo yum install google-authenticator
 google-authenticator
 (say yes to time-based tokens)
+  - Emergency codes are:
+    - 50337011
+    - 51801320
+    - 14903169
+    - 43963623
+    - 32223180
 (say yes to updating auth file)
 (say yes to disallow duplicate tokens)
 (say no for additional token time)
