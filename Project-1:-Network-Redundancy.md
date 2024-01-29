@@ -45,10 +45,10 @@ set service dns forwarding system
 set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
 set system name-server 10.0.17.2
 
-set high-availability vrrp group wangroup0 vrid 150
-set high-availability vrrp group wangroup0 interface eth0
-set high-availability vrrp group wangroup0 address 10.0.17.102/24
-set high-availability vrrp group wangroup0 priority 200
+set high-availability vrrp group wangroup2 vrid 152
+set high-availability vrrp group wangroup2 interface eth0
+set high-availability vrrp group wangroup2 address 10.0.17.102/24
+set high-availability vrrp group wangroup2 priority 200
 set high-availability vrrp group langroup0 vrid 10
 set high-availability vrrp group langroup0 interface eth1
 set high-availability vrrp group langroup0 address 10.0.5.1/24
@@ -101,10 +101,10 @@ set service dns forwarding system
 set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
 set system name-server 10.0.17.2
 
-set high-availability vrrp group wangroup0 vrid 150
-set high-availability vrrp group wangroup0 interface eth0
-set high-availability vrrp group wangroup0 address 10.0.17.102/24
-set high-availability vrrp group wangroup0 priority 100
+set high-availability vrrp group wangroup2 vrid 152
+set high-availability vrrp group wangroup2 interface eth0
+set high-availability vrrp group wangroup2 address 10.0.17.102/24
+set high-availability vrrp group wangroup2 priority 100
 set high-availability vrrp group langroup0 vrid 10
 set high-availability vrrp group langroup0 interface eth1
 set high-availability vrrp group langroup0 address 10.0.5.1/24
