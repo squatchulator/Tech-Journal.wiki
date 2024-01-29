@@ -121,11 +121,7 @@ save
 ```
 3. Workstations
 ### Web01:
-  - Boot the VM, and run `nmtui` to change the network settings. Set the IP configuration to manual. Correspond the networking information with the diagram above. Gateway and DNS are 10.0.17.2.
-### xUbuntu-WAN
-- Boot the VM and log into champuser. Run `sudo adduser <new user>` and go through the user creation process. Then, run `sudo usermod -aG sudo <new user>. Now, log out and log into your new account. Run `sudo deluser champuser` to delete the default user. You may need to kill a process in order to do so.
-- Go to networking and enter the networking information associated with this box. The gateway and DNS will just be `10.0.17.2`, but you have a unique IP for this box.
-- You should be able to ping google via hostname if everything works properly.
+- Boot the VM, and run `nmtui` to change the network settings. Set the IP configuration to manual. Correspond the networking information with the diagram above. Gateway is 10.0.5.1 and DNS is 10.0.17.2.
 - Now we need to install MFA for SSH on this box. Run the following commands:
 ```
 sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
@@ -152,8 +148,10 @@ sudo nano /etc/ssh/sshd_config
 # Save and close
 sudo systemctl restart sshd.service
 ```
+### xUbuntu-WAN
+- Boot the VM and log into champuser. Run `sudo adduser <new user>` and go through the user creation process. Then, run `sudo usermod -aG sudo <new user>. Now, log out and log into your new account. Run `sudo deluser champuser` to delete the default user. You may need to kill a process in order to do so.
+- Go to networking and enter the networking information associated with this box. The gateway and DNS will just be `10.0.17.2`, but you have a unique IP for this box.
+- You should be able to ping google via hostname if everything works properly.
 
 ### xUbuntu-LAN
-- 
-4. Web Server - Apache
-5. SSH MFA on Web01 (Google Auth)
+- Set up networking with diagram above using 10.0.5.1 as the gateway and DNS server.
