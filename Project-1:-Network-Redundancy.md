@@ -156,3 +156,4 @@ sudo systemctl restart sshd.service
 
 ### xUbuntu-LAN
 - Set up networking with diagram above using 10.0.5.1 as the gateway and DNS server.
+- Make sure to set up a new user and delete the old one as well! This is good practice.
