@@ -48,12 +48,15 @@ set system name-server 10.0.17.2
 set high-availability vrrp group wangroup0 vrid 150
 set high-availability vrrp group wangroup0 interface eth0
 set high-availability vrrp group wangroup0 address 10.0.17.102/24
+set high-availability vrrp group wangroup0 priority 200
 set high-availability vrrp group langroup0 vrid 10
 set high-availability vrrp group langroup0 interface eth1
 set high-availability vrrp group langroup0 address 10.0.5.1/24
+set high-availability vrrp group langroup0 priority 200
 set high-availability vrrp group optgroup0 vrid 20
 set high-availability vrrp group optgroup0 interface eth2
 set high-availability vrrp group optgroup0 address 10.0.6.1/24
+set high-availability vrrp group optgroup0 priority 200
 
 
 commit
@@ -97,6 +100,19 @@ set service dns forwarding listen-address 10.0.5.1
 set service dns forwarding system
 set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
 set system name-server 10.0.17.2
+
+set high-availability vrrp group wangroup0 vrid 150
+set high-availability vrrp group wangroup0 interface eth0
+set high-availability vrrp group wangroup0 address 10.0.17.102/24
+set high-availability vrrp group wangroup0 priority 100
+set high-availability vrrp group langroup0 vrid 10
+set high-availability vrrp group langroup0 interface eth1
+set high-availability vrrp group langroup0 address 10.0.5.1/24
+set high-availability vrrp group langroup0 priority 100
+set high-availability vrrp group optgroup0 vrid 20
+set high-availability vrrp group optgroup0 interface eth2
+set high-availability vrrp group optgroup0 address 10.0.6.1/24
+set high-availability vrrp group optgroup0 priority 100
 
 commit
 save
