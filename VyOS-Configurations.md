@@ -28,6 +28,7 @@ set nat destination rule 20 protocol tcp
 set nat destination rule 20 translation address 10.0.5.100
 set nat destination rule 20 translation port 22
 
+
 set nat source rule 10 description 'Allow NAT from LAN to WAN'
 set nat source rule 10 outbound-interface eth0
 set nat source rule 10 source address 10.0.5.0/24
