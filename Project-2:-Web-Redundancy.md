@@ -4,15 +4,15 @@
 
 ## HAProxy Servers
 - Both of these guys need to be set on to the OPT network before being booted. 
+- Edit the network with netplan. To do this, edit the file `/etc/netplan/00-installer-config.yaml` with the following:
 ```
 network:
-  version: 2
-  renderer: networkd
   ethernets:
     ens160:
-    dhcp4: no
-    addresses: [234.3434.3434/24]
-    gateway4: 234234.234234./24
+    dhcp4: false
+    addresses: [10.0.6.11(2)/24]
+    gateway4: 10.0.6.1
     nameservers:
-      addresses: [8.8.8.8]
+      addresses: [10.0.6.1]
 ```
+- Once done, save the file and run `sudo netplan try` to test the config. If all works, run `sudo netplan apply`. 
