@@ -121,9 +121,10 @@ save
 ```
 3. Workstations
 ### Web01:
-- Boot the VM, and run `nmtui` to change the network settings. Set the IP configuration to manual. Correspond the networking information with the diagram above. Gateway is 10.0.5.1 and DNS is as well.
+- First things first, log into the box and create a new privileged user (reminder: use the wheel group on centos!). Rename the box to web01-firstname.
+- Boot the VM, and run `nmtui` to change the network settings. Set the IP configuration to manual. Correspond the networking information with the diagram above. Gateway and DNS is 10.0.5.1.
 - Make sure to also install httpd and run it as well. Will need to use firewall-cmd to permanently add port 80 on Web01 as well.
-- Now we need to install MFA for SSH on this box. Run the following commands from [this](https://www.digitalocean.com/community/tutorials/how-to-set-up-multi-factor-authentication-for-ssh-on-centos-7):
+- Now we need to install MFA for SSH on this box. Run the following commands from [this](https://www.digitalocean.com/community/tutorials/how-to-set-up-multi-factor-authentication-for-ssh-on-centos-7) guide:
 ```
 sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 sudo yum install google-authenticator
