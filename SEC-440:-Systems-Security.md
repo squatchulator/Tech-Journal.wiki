@@ -8,3 +8,4 @@
 [[VyOS Configurations]]
 
 - [[Project 1: Network Redundancy]]
+- [[Project 2: Web Redundancy]]
