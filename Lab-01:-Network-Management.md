@@ -1,4 +1,8 @@
 # Lab 01: Network Management
+## 3 Unfamiliar Topics
+1. Display Groups
+2. SNMP "Service"
+3. Provisioning
 
 ## Enable SNMP
 - First off, go into Wks01 and navigate to the firewall's webpage (10.0.5.2) and log in. At the top click the services dropdown, and click SNMP. Check the Enable box, enter a location and your name as the location and contact, and set the community string to SYS265. At the bottom, bind the interface to LAN and save. Once saved, hit the reload button (restart) on the right at the top to restart the service. 
