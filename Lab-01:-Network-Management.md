@@ -1,8 +1,11 @@
 # Lab 01: Network Management
 ## 3 Unfamiliar Topics
 1. Display Groups
+- I noticed this when I was working with the firewall rules in Powershell and hadn't heard of this before and couldn't really tell where it fit into firewalling. It seems like groups are set as collections of rules, sort of like zones and how those work in VyOS. https://learn.microsoft.com/en-us/powershell/module/netsecurity/get-netfirewallrule?view=windowsserver2022-ps 
 2. SNMP "Service"
+- I'd heard of SNMP before and understood the concept behind it but in this lab I was confused as to why SNMP needed to be installed as like 4 separate things and why it's a service in the first place, as I thought it worked primarily as a protocol. Apparently this is possible with SNMPv1, which is a much more simple version that operates closer to the hardware layer, but SNMPv3 offers lots more security features and is a little easier to work with. https://www.digitalocean.com/community/tutorials/an-introduction-to-snmp-simple-network-management-protocol
 3. Provisioning
+- In the context of VMs I've heard of provisioning before such as thin/thick provisioning, but I had no idea what that meant other than "thin provision all of your VMs because I told you to". Seems like thick provisioning actually reserves the specified disk space you give to your VM and disallows other resources from potentially using it, whereas thin provisioning only uses what the VM is actually using and takes up additional space as needed. https://www.nakivo.com/blog/thick-and-thin-provisioning-difference/ 
 
 ## Enable SNMP
 - First off, go into Wks01 and navigate to the firewall's webpage (10.0.5.2) and log in. At the top click the services dropdown, and click SNMP. Check the Enable box, enter a location and your name as the location and contact, and set the community string to SYS265. At the bottom, bind the interface to LAN and save. Once saved, hit the reload button (restart) on the right at the top to restart the service. 
