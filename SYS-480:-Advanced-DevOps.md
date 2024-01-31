@@ -8,3 +8,5 @@
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/38243325-8fa3-4d3e-b33e-1b7470c1129d)
 
 - [[Milestone 1: Hypervisor Setup]]
+- [[Milestone 2: AD]]
+- [[Milestone 3: vCenter]]
