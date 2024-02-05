@@ -2,6 +2,16 @@
 
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/aa58d78d-fac7-4897-bdba-98214166639b)
 
+## Plan of Action
+- Configure baseline servers
+  - Networking, hostname, accounts, etc. for Web02, Ha1, and Ha2
+- Install services
+  - Apache, HAProxy, Keepalived
+- Configure firewall
+  - Allow traffic between OPT and WAN
+- Configure services
+  - HAProxy, Keepalived
+
 ## HAProxy Servers
 - Both of these guys need to be set on to the OPT network before being booted. 
 - Do the whole add user, elevate to wheel, delete old user, rename machine routine
