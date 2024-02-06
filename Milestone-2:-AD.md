@@ -37,6 +37,7 @@ Add-DnsServerPrimaryZone -NetworkID "10.0.17.0/24" -ZoneFile "10.0.17.4.in-addr.
 Add-DnsServerResourceRecordA -Name "vcenter" -ZoneName "miles.local" -IPv4Address "10.0.17.3"
 Add-DnsServerResourceRecordA -Name "480-fw" -ZoneName "miles.local" -IPv4Address "10.0.17.2"
 Add-DnsServerResourceRecordA -Name "xubuntu-wan" -ZoneName "miles.local" -IPv4Address "10.0.17.100" 
+Add-DnsServerResourceRecordPtr -Name "100" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "xubuntu-wan.miles.local"
 Add-DnsServerResourceRecordPtr -Name "4" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "dc1-miles.miles.local"
 Add-DnsServerResourceRecordPtr -Name "3" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "vcenter.miles.local"
 Add-DnsServerResourceRecordPtr -Name "2" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "480-fw.miles.local"
