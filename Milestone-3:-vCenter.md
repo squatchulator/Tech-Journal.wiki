@@ -19,6 +19,7 @@
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/314aeeb4-5237-4476-9c6a-f9ea262fa561)
 
 - You should now be able to see all your existing VMs underneath your datacenter you just created!
+
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/869112a5-5ae5-40e6-aa34-fd03015a8c5d)
 
 
