@@ -4,3 +4,4 @@
 WAN IP: 10.0.17.102
 - [[Lab 00: Routing and Windows]]
 - [[Lab 01: Network Management]]
+- [[Lab 02: Docker]]
