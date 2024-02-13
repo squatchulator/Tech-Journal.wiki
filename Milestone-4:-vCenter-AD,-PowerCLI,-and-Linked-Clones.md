@@ -1,5 +1,6 @@
 ## Milestone 4: vCenter AD, PowerCLI, and Linked Clones
 
+## 4.1: Active Directory LDAPs SSO Provider
 ### Install AD Certificate Authority + Tools
 - First, open up dc1 and open a new administrator powershell window. Enter the following commands (they can all be entered on one line):
 ```
@@ -44,3 +45,5 @@ openssl s_client -connect dc1-miles.miles.local:636 -showcerts
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/93b72eb6-0d08-4c1e-bc60-76b2a5ccb259)
 
 - Reboot the node again, and you should now be able to sign in as miles.cummings-adm@miles.local!
+## 4.2: Powershell, PowerCLI, and Our First Clone
+## 4.3: Ubuntu Server Base VM and Linked Clone
