@@ -10,3 +10,4 @@
 - [[Milestone 1: Hypervisor Setup]]
 - [[Milestone 2: AD]]
 - [[Milestone 3: vCenter]]
+- [[Milestone 4: vCenter AD, PowerCLI, and Linked Clones]]
