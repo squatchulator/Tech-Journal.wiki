@@ -36,7 +36,7 @@ openssl s_client -connect dc1-miles.miles.local:636 -showcerts
 
 
 ### Secondary SSO Provider
-- Head back into vCenter. Go to Administration -> Single Sign On -> Configuration again, and add a new identity provider in Identity Sources. Set it to AD over LDAP, and fill it out similarly to the following:
+- Head back into vCenter. Go to Administration -> Single Sign On -> Configuration again, and add a new identity provider in Identity Sources. Set it to AD over LDAP, and fill it out similarly to the following (SET AS DEFAULT WHEN YOU'RE DONE!):
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/3c7557e6-0a23-4998-a0d2-91757570b3b9)
 
 - Make sure to grab your .crt file at the bottom! Save and go to Users and Groups under Single Sign On, go to Groups -> Administrators and add the vcenter-admins group:
