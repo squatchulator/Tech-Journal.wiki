@@ -16,6 +16,7 @@
 
 - Once stage 2 completes, you should now be able to go to your vcenter login page through `https://vcenter.miles.local:443`. Login using administrator@vsphere.local
 - Now we can create a datacenter. Rightclick on vcenter.miles.local and name it 480-datacenter1. Rightclick on the new datacenter and create a new VM. Use your root username and password in Connection Settings and continue configuring with these specs:
+
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/314aeeb4-5237-4476-9c6a-f9ea262fa561)
 
 - You should now be able to see all your existing VMs underneath your datacenter you just created!
