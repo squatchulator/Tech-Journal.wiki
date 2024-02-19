@@ -150,6 +150,6 @@ $linkedvm=New-VM -LinkedClone -Name $linkedclone -VM $vm -ReferenceSnapshot $sna
 $newvm=New-VM -Name $newname -VM $linkedvm -VMHost $vmhost -Datastore $ds
 $newvm | New-Snapshot -Name "Base"
 $linkedvm | Remove-VM
-$linkedvm | Get-NetworkAdapter | Set-NetworkAdapter -NetworkName $adapter
+$newvm | Get-NetworkAdapter | Set-NetworkAdapter -NetworkName $adapter
 Write-Host "Done."
 ```
