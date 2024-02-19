@@ -114,3 +114,18 @@ wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/bas
 sudo sh ubuntu-server.sh
 ```
 - Turn off the server, edit settings and remove the ISO file, and take a snapshot named "Base" again.
+- Open up xubuntu-wan and enter powershell again. Run the following commands:
+```
+$vcenter="vcenter.miles.local"
+Connect-VIServer -Server $vcenter
+# Enter user and password (-adm user), and hit Y
+$vm=Get-VM -Name ubuntu.22.04.3.base
+$vmhost=Get-VMHost -Name "192.168.7.15"
+$ds=Get-Datastore -Name "datastore1-super5"
+$linkedclone="awx"
+$snapshot=Get-Snapshot -VM $vm -Name "Base"
+$linkedvm=New-VM -LinkedClone -Name $linkedclone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+$linkedvm | Get-NetworkAdapter | Set-NetworkAdapter -NetworkName 480-WAN
+# Y when prompted
+```
+- In vCenter, move the awx vm to the PROD folder and turn it on. 
