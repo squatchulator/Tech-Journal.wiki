@@ -129,3 +129,27 @@ $linkedvm | Get-NetworkAdapter | Set-NetworkAdapter -NetworkName 480-WAN
 # Y when prompted
 ```
 - In vCenter, move the awx vm to the PROD folder and turn it on. 
+
+### Script:
+```
+Write-Host "Before running this script, make sure the VM you want to clone has a "
+Write-Host "snapshot saved named 'Base'."
+$vcenter=Read-Host "Enter FQDN for vCenter (ex. vcenter.name.local): "
+$ip=Read-Host "Enter the IPv4 address of your ESXi host: "
+$target=Read-Host "Enter the name of the VM you would like to clone: "
+$newname=Read-Host "Enter the name of your new VM: "
+$dsname=Read-Host "Enter the name of the datastore you'd like to use: "
+$adapter=Read-Host "Should this VM be placed on the 480-WAN or VM Network?: "
+Connect-VIServer -Server $vcenter
+$vm=Get-VM -Name $target
+$snapshot=Get-Snapshot -VM $vm -Name "Base"
+$vmhost=Get-VMHost -Name $ip
+$ds=Get-Datastore -Name $dsname
+$linkedclone="{0}.linked" -f $vm.name
+$linkedvm=New-VM -LinkedClone -Name $linkedclone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+$newvm=New-VM -Name $newname -VM $linkedvm -VMHost $vmhost -Datastore $ds
+$newvm | New-Snapshot -Name "Base"
+$linkedvm | Remove-VM
+$linkedvm | Get-NetworkAdapter | Set-NetworkAdapter -NetworkName $adapter
+Write-Host "Done."
+```
