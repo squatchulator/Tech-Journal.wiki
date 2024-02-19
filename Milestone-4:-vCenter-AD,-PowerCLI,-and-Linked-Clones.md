@@ -46,4 +46,71 @@ openssl s_client -connect dc1-miles.miles.local:636 -showcerts
 
 - Reboot the node again, and you should now be able to sign in as miles.cummings-adm@miles.local!
 ## 4.2: Powershell, PowerCLI, and Our First Clone
+
+### Installing Ansible and PowerCLI Dependancies
+- Run the following on xUbuntu-Wan:
+```
+sudo apt install sshpass python3-paramiko git
+sudo apt-add-repository ppa:ansible/ansible
+sudo apt update
+sudo apt install ansible
+ansible --version
+cat >> ~/.ansible.cfg << EOF                                                               
+[defaults]
+host_key_checking = false
+EOF
+sudo snap install powershell --classic
+pwsh
+Write-Host $PSVersionTable
+Install-Module VMware.PowerCLI -Scope CurrentUser
+Get-Module VMware.PowerCLI -ListAvailable
+Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
+Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
+```
+### Using PowerCLI to make Linked Clones
+- First, assign your vcenter's hostname to a variable using `$vcenter="vcenter.miles.local"`. Connect with `Connect-VIServer -Server $vcenter`. It will prompt for credentials, so enter your domain -adm account.
+- To see your current VMs, use the command `Get-VM`. Look at the list, and set a new variable with `$vm = Get-VM -Name dc1`. We also want a variable that will grab the snapshot of that VM, and we can use `$snapshot = Get-Snapshot -VM $vm -Name "Base"` (Snapshot name may be different but instructions named it Base so that's what I went with.) Also assign the variable for the VM Host with `$vmhost = Get-VMHost -Name "192.168.7.15"`.
+- Now we need to grab the datastore. Your datastore1 will likely be larger so that's the one you should use. Run `$ds = Get-DataStore -Name "datastore1-super5"`
+- We need a name for our linked clone. Use `$linkedClone =  "{0}.linked" -f $vm.name`. This essentially places the data in front of the .linked, and when you call the variable it should populate with dc1. Now run the big command:
+```
+$linkedvm = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+```
+### Using Linked Clone to make Base VM
+- Run the following:
+```
+$newvm = New-VM -Name "server.2019.gui.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds
+```
+- It might take a minute, but when it's done call the variable to verify the new VM was created. Now, we can grab a snapshot of it.
+```
+$newvm | New-Snapshot -Name "Base"
+```
+- Now, we can delete our linked temporary VM:
+```
+$linkedvm | Remove-VM
+```
 ## 4.3: Ubuntu Server Base VM and Linked Clone
+- Open up and log into vCenter, and under your folder where the VMs are all contained create two new VM and Template folders named PROD and BASEVM. Move everything besides the server 2019 base into PROD, and move that last one to BASEVM.
+### Base VM for Ubuntu Server
+- Download the latest ISO for Ubuntu Server LTS. Upload it to your datastore2.
+- Create a new ESXi 7.0 VM on your datastore2 called `ubuntu.22.04.3.base` with the following settings:
+
+![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/c7931a96-777a-4a8b-add3-551294876685)
+
+![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/3f8a118f-b5c8-46e1-932d-cdfc10a982a3)
+
+- Once finished, boot it up and go through the installer. Create the following user:
+![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/3ec6a452-f3ed-4d1b-aafb-2b8e6bbed6e4)
+
+- Check "Install OpenSSH Server", and avoid Server Snaps. Let the install finish - it will have you reboot. 
+- Once logged in, open a root terminal and enter the following:
+```
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
+```
+- Then, pull the script down using this:
+```
+wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh
+sudo sh ubuntu-server.sh
+```
+- Turn off the server, edit settings and remove the ISO file, and take a snapshot named "Base" again.
