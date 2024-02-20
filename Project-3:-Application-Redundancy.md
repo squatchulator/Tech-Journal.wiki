@@ -1,5 +1,7 @@
 # Project 3: Application Redundancy
 
+https://www.linuxbabe.com/mariadb/galera-cluster-ubuntu
+
 ## Configuring Database Servers
 - On u1 u2 and u3, change he network adapters to LAN and boot. Create a new named user, elevate it to sudo group, rename server, delete old user on all 3.
 - Edit the netplan configuration located in `/etc/netplan/00-installer-config.yaml`. The addresses for this box will be .201, .202, and .203 respectively. 
@@ -76,3 +78,4 @@ mysql -u root -p
 show status like 'wsrep_cluster_size';
 ```
 - This should show you that our node is successfully added. To add the other nodes, restart mariadb on the unadded ones and they should just pop up. 
+- To secure your cluster, go to u1 and run `sudo mariadb-secure-installation` and configure a root password. You should now be able to log in to mariadb using the same password on all 3 hosts! 
