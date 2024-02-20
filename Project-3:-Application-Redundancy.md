@@ -62,3 +62,17 @@ wsrep_node_address             = "<this node's IP>"
 # The following line will save error messages to a plain file. 
 log_error = /var/log/mysql/error.log
 ```
+- To let firewall traffic locally through, run `sudo ufw allow in from <ip>` 3 times on each server, once for each IP in the cluster. Run `sudo ufw enable` right after. Run the following on all 3 boxes:
+```
+cd /etc/apparmor.d/disable/
+sudo ln -s /etc/apparmor.d/usr.sbin.mysqld
+sudo systemctl restart apparmor
+```
+- Now to start the cluster, we first need to shut off mariadb with systemctl or the following commands will not work. Run this on the primary node (first one, u1):
+```
+sudo systemctl stop mariadb
+sudo galera_new_cluster
+mysql -u root -p
+show status like 'wsrep_cluster_size';
+```
+- This should show you that our node is successfully added. To add the other nodes, restart mariadb on the unadded ones and they should just pop up. 
