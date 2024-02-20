@@ -34,4 +34,31 @@ Suites: jammy
 Components: main main/debug
 Signed-By: /etc/apt/keyrings/mariadb-keyring.pgp
 ```
-- Then, run an `apt-get update` and install `mariadb-server`. 
+- Then, run an `apt-get update` and install `mariadb-server`. This should also install galera4 which is what we will need for database redundancy. Run a `systemctl enable mariadb` as well to enable on boot.
+- Edit the file `/etc/mysql/mariadb.conf.d/60-galera.cnf`and add the following:
+```
+[galera]
+# Mandatory settings
+wsrep_on                 = ON
+wsrep_provider           = /usr/lib/galera/libgalera_smm.so
+wsrep_cluster_name       = "MariaDB Galera Cluster"
+wsrep_cluster_address    = "gcomm://10.0.5.201,10.0.5.202,10.0.5.203"
+binlog_format            = row
+default_storage_engine   = InnoDB
+innodb_autoinc_lock_mode = 2
+innodb_force_primary_key = 1
+innodb_doublewrite       = 1
+
+# Allow server to accept connections on all interfaces.
+bind-address = 0.0.0.0
+
+# Optional settings
+wsrep_slave_threads            = 4
+innodb_flush_log_at_trx_commit = 0
+wsrep_node_name                = <hostname of this node>
+wsrep_node_address             = "<this node's IP>"
+
+# By default, MariaDB error logs are sent to journald, which can be hard to digest sometimes.
+# The following line will save error messages to a plain file. 
+log_error = /var/log/mysql/error.log
+```
