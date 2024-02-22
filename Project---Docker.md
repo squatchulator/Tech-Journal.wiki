@@ -1,5 +1,7 @@
 ## Project: Docker
 
+https://linuxiac.com/how-to-set-up-lamp-stack-with-docker-compose/
+
 - This project involves us building and demonstrating our own docker compose configuration to deploy a container that uses both a web component and some sort of backend database component. I have worked often with Docker and more specifically, Elasticsearch with Docker - there is a script online by Github user Deviantony that pretty much deploys the whole stack, including Logstash, automatically using a compose file but I didn't want to just pull and run someone else's file. Instead, I found THIS guide online that shows you how to build it yourself.
 
 - Since these VMs that we are using for class are provisioned with very little resources and Elasticsearch needs at minimum 2gb of RAM to run, I am going to be using my own VMs - the instructions detailed below should remain the same. 
