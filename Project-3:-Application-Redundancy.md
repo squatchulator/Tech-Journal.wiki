@@ -79,3 +79,89 @@ show status like 'wsrep_cluster_size';
 ```
 - This should show you that our node is successfully added. To add the other nodes, restart mariadb on the unadded ones and they should just pop up. 
 - To secure your cluster, go to u1 and run `sudo mariadb-secure-installation` and configure a root password. You should now be able to log in to mariadb using the same password on all 3 hosts! 
+
+### Tiered Web Application
+- First thing to do on our web01 and web02 boxes is to tell SELinux to allow DB connections to our web server. This can be done with `sudo setsebool -P httpd_can_network_connect_db on`
+- Now we need to install PHP and MySQL.
+```
+sudo yum -y install php php-mysql
+sudo systemctl restart httpd
+```
+- Head over to /var/www/html and create a new php file called `info.php`. Put the following in it:
+```
+<?php
+phpinfo();
+?>
+```
+- After saving and closing the file, navigate to `http://<server IP>/info.php` to check that it worked.
+- We have to create the MariaDB backend. Make sure that your clustering is working properly. Log into MariaDB on one of your databse servers with `mysql -u root -p` and run `CREATE DATABASE <new_database>;`. This will make a new database that our frontend will use.
+- Run `USE <new_database>;` to select the one we just made, and then enter something similar to the following:
+```
+CREATE TABLE cats
+(
+  id              INT unsigned NOT NULL AUTO_INCREMENT, # Unique ID for the record
+  name            VARCHAR(150) NOT NULL,                # Name of the cat
+  owner           VARCHAR(150) NOT NULL,                # Owner of the cat
+  birth           DATE NOT NULL,                        # Birthday of the cat
+  PRIMARY KEY     (id)                                  # Make the id the primary key
+);
+
+```
+- When done, you can check that the table was made correctly with `SHOW TABLES;` and `DESCRIBE <new_database>;`. If you want to insert additional information into the table, use something like the following:
+```
+INSERT INTO cats ( name, owner, birth) VALUES
+  ( 'Siggy', 'Harold', '2018-01-05' ),
+  ( 'Freya', 'Gutenberg', '2017-11-10' ),
+  ( 'Patches', 'Charlie', '2015-05-15' );
+
+```
+- You can select specific fields from a table using the SELECT statement. For example, running `SELECT * FROM cats;` will display all records on the "cats" table. This can be extended further by including the WHERE clause, which can look something like `SELECT name FROM cats WHERE owner = 'Charlie';` - this allows you to pretty thoroughly narrow down your database navigation.
+- To integrate our MySQL servers with PHP, we need to create a new user in our databases. Replace the user password and change localhost to the IP of the Apache servers. Then to grant all perms to this new user, run `GRANT ALL PRIVILEGES ON <new_database>.* TO 'user'@'localhost' IDENTIFIED BY 'password';`
+- Now from your web server, try to remotely log into the MySQL database as your new user with the command `mysql -u <new_user> -p -h <db_server_ip>`.
+
+- Now to create the webpages. Go onto /var/www/html of your webserver and create two new files: birthday.html and birthday.php. 
+- birthday.php:
+```
+<?php
+//Set the vars used for your DB connection, using new acct creds
+//Also, bet you can't guess what my new Mariadb account & password are? :)
+  $username="cyber";
+  $password="dog";
+  $database="pets";
+//Acquire the Cat's name from your html POST
+  $name=$_POST['name'];
+//Establish MySQL connection called $mysqli
+  $mysqli=new mysqli('localhost',$username,$password,$database);
+
+//Define your query - pay close attention to ' and "!
+  $query="SELECT * from cats where name='".$name."'";
+//Run query - result is returned as a resource id
+//If query has error, _LINE_ will print the error from mysql
+  $result=$mysqli->query($query) or die($mysqli->error.__LINE__);
+
+//Resource id results must be interpreted
+//This while loop will run thru the results row by row & echo name & birth fields
+if ($result->num_rows > 0) {
+  while($row=$result->fetch_assoc()) {
+  echo $row['name']."'s birthday is ".$row['birth']."</br>";
+  }
+  }
+  else {
+  echo 'NO RESULTS';
+  }
+?>
+
+```
+- birthday.html:
+```
+<html>
+<body>
+<form action="birthday.php" method="post">
+Look up you cat's birthday! </br>
+Cats Name: <input type="text" name="name"></br>
+<input type="Submit">
+</form>
+</body>
+</html>
+
+```
