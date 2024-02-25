@@ -124,9 +124,8 @@ INSERT INTO cats ( name, owner, birth) VALUES
 ```
 <?php
 //Set the vars used for your DB connection, using new acct creds
-//Also, bet you can't guess what my new Mariadb account & password are? :)
-  $username="cyber";
-  $password="dog";
+  $username="miles";
+  $password="password";
   $database="pets";
 //Acquire the Cat's name from your html POST
   $name=$_POST['name'];
@@ -157,7 +156,7 @@ if ($result->num_rows > 0) {
 <html>
 <body>
 <form action="birthday.php" method="post">
-Look up you cat's birthday! </br>
+Look up your cat's birthday! </br>
 Cats Name: <input type="text" name="name"></br>
 <input type="Submit">
 </form>
