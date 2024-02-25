@@ -180,5 +180,6 @@ backend dbpool
         server u2 10.0.5.202:3306 check
         server u3 10.0.5.203:3306 check
 ``` 
-- Now restart haproxy on both servers with systemctl
+- Now restart haproxy on both servers with systemctl (NOTE: I also had to disable the firewall on the DB servers.)
+- Install mariadb-client on xUbuntu-lan and make sure that the new account you made can access your new database 
 - Then go into xubuntu-wan, and edit the `/etc/hosts` file. Below the localhost section, add a new entry for your WAN IP and the hostname `web-cluster.miles.local`.
