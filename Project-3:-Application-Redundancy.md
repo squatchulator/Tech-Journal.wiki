@@ -123,6 +123,11 @@ INSERT INTO cats ( name, owner, birth) VALUES
 - birthday.php:
 ```
 <?php
+//Enable error reporting
+error_reporting(E_ALL);
+ini_set('display errors', 1);
+//Only run the query if it's a valid POST request
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 //Set the vars used for your DB connection, using new acct creds
   $username="miles";
   $password="password";
@@ -130,8 +135,7 @@ INSERT INTO cats ( name, owner, birth) VALUES
 //Acquire the Cat's name from your html POST
   $name=$_POST['name'];
 //Establish MySQL connection called $mysqli
-  $mysqli=new mysqli('localhost',$username,$password,$database);
-
+  $mysqli=new mysqli('10.0.6.10',$username,$password,$database);
 //Define your query - pay close attention to ' and "!
   $query="SELECT * from cats where name='".$name."'";
 //Run query - result is returned as a resource id
@@ -148,6 +152,7 @@ if ($result->num_rows > 0) {
   else {
   echo 'NO RESULTS';
   }
+}
 ?>
 
 ```
