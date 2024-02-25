@@ -165,3 +165,20 @@ Cats Name: <input type="text" name="name"></br>
 </html>
 
 ```
+
+
+- On both ha1 and ha2, edit the `/etc/haproxy/haproxy.cfg` file and add the following block below your haproxy configuration for the web servers:
+```
+frontend db
+        bind *:3306
+        mode tcp
+        default_backend dbpool
+backend dbpool
+        balance roundrobin
+        mode tcp
+        server u1 10.0.5.201:3306 check
+        server u2 10.0.5.202:3306 check
+        server u3 10.0.5.203:3306 check
+``` 
+- Now restart haproxy on both servers with systemctl
+- Then go into xubuntu-wan, and edit the `/etc/hosts` file. Below the localhost section, add a new entry for your WAN IP and the hostname `web-cluster.miles.local`.
