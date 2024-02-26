@@ -119,7 +119,7 @@ INSERT INTO cats ( name, owner, birth) VALUES
 - To integrate our MySQL servers with PHP, we need to create a new user in our databases. Replace the user password and change localhost to the IP of the Apache servers. Then to grant all perms to this new user, run `GRANT ALL PRIVILEGES ON <new_database>.* TO 'user'@'localhost' IDENTIFIED BY 'password';`
 - Now from your web server, try to remotely log into the MySQL database as your new user with the command `mysql -u <new_user> -p -h <db_server_ip>`.
 
-- Now to create the webpages. Go onto /var/www/html of your webserver and create two new files: birthday.html and birthday.php. 
+- Now to create the webpages. Go onto /var/www/html of your webserver and create three new files: birthday.html, add_cat.php, and birthday.php. 
 - birthday.php:
 ```
 <?php
