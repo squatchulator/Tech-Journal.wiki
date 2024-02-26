@@ -1,12 +1,10 @@
 ## Project: Docker
 
-- This project involves us building and demonstrating our own docker compose configuration to deploy a container that uses both a web component and some sort of backend database component. I have worked often with Docker and more specifically, Elasticsearch with Docker - there is a script online by Github user Deviantony that pretty much deploys the whole stack, including Logstash, automatically using a compose file but I didn't want to just pull and run someone else's file. Instead, I found THIS guide online that shows you how to build it yourself.
-
+- This project involves us building and demonstrating our own docker compose configuration to deploy a container that uses both a web component and some sort of backend database component. Within the past few weeks, I worked in SEC-440 on a PHP/HTML server that uses redundant databases to perform lookups and add new entries, and I figured it would be fun to use that same application and containerize it! This is based on a modified version of a sample script given to us in SEC-440 that does a lookup on the 'pets' database with the 'cats' table, and I modified it to show the server it's running on, the backend database server it's using, as well as adding new entries to the database.
 - Since these VMs that we are using for class are provisioned with very little resources and Elasticsearch needs at minimum 2gb of RAM to run, I am going to be using my own VMs - the instructions detailed below should remain the same. 
-
-
 - Follow the setup commands listed in [this](https://github.com/squatchulator/Tech-Journal/wiki/Lab-02%3A-Docker) lab, all the way down to the Containerized Wordpress section.
 
+### Build Configuration
 - Create a new directory under your home directory. It can be named anything as long as you remember what it is. I just named mine server - it should have a directory structure similar to the following:
 
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/3f0a0a2f-1768-47c3-9eb1-cec99bb2b8db)
