@@ -7,7 +7,7 @@
 ### Build Configuration
 - Create a new directory under your home directory. It can be named anything as long as you remember what it is. I just named mine server - it should have a directory structure similar to the following:
 
-![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/f5c34bad-af85-4977-8dbf-41aa8bda6c06)
+![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/2de92837-1789-4c76-add6-d24b8de34a61)
 
 - You should only need to edit these files to get this project working. First, lets mess around with docker-compose.yml. Add the following to the file:
 ```
