@@ -111,3 +111,4 @@ exit();
 ?>
 ```
 - This one is what handles entering a new cat into the table. It takes 3 parameters, the name, owner, and birthday of the cat, and adds them as a new row in our cats table. Once it executes, the two lines at the bottom tell it to redirect back to the original `birthday.html` page. You should be able to perform a lookup right after adding it! 
+- Now, it should be as easy as navigating to the directory your `docekr-compose.yml` file is located  and running `docker-compose up -d`. It will start your container, and at this point you should be able to visit `http://<your server ip>:8080/birthday.html` to view and use your website!
