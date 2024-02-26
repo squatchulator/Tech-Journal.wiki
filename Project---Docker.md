@@ -1,5 +1,7 @@
 ## Project: Docker
 
+Credit to [this](https://cloudreach.com/en/technical-blog/containerize-this-how-to-use-php-apache-mysql-within-docker-containers/) website for help on structure configurations for build.
+
 - This project involves us building and demonstrating our own docker compose configuration to deploy a container that uses both a web component and some sort of backend database component. Within the past few weeks, I worked in SEC-440 on a PHP/HTML server that uses redundant databases to perform lookups and add new entries, and I figured it would be fun to use that same application and containerize it! This is based on a modified version of a sample script given to us in SEC-440 that does a lookup on the 'pets' database with the 'cats' table, and I modified it to show the server it's running on, the backend database server it's using, as well as adding new entries to the database.
 - Since these VMs that we are using for class are provisioned with very little resources and Elasticsearch needs at minimum 2gb of RAM to run, I am going to be using my own VMs - the instructions detailed below should remain the same. 
 - Follow the setup commands listed in [this](https://github.com/squatchulator/Tech-Journal/wiki/Lab-02%3A-Docker) lab, all the way down to the Containerized Wordpress section.
@@ -159,7 +161,7 @@ LoadModule proxy_fcgi_module /usr/local/apache2/modules/mod_proxy_fcgi.so
     ErrorLog /proc/self/fd/2
 </VirtualHost>
 ```
-- This is a demo conf file for our apache configuration, pulled from THIS guide. General configuration stuff to let things work how we want them too.
+- This is a demo conf file for our apache configuration, pulled from [this](https://cloudreach.com/en/technical-blog/containerize-this-how-to-use-php-apache-mysql-within-docker-containers/) guide. General configuration stuff to let things work how we want them too.
 - While we are in this `apache` directory, edit the `Dockerfile` in here too:
 ```
 FROM httpd:2.4.33-alpine
