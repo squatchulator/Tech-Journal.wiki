@@ -58,8 +58,8 @@ services:
 - Now to edit the `birthday.php` file:
 ```
 <?php
-$username = "miles";
-$password = "password";
+$username = "<your username here>";
+$password = "<your user's password here>";
 $database = "pets";
 
 $name = $_POST['name'];
@@ -91,8 +91,8 @@ else {
 ```
 <?php
 
-$username = "miles";
-$password = "password";
+$username = "<your username here>";
+$password = "<your user's password here>";
 $database = "pets";
 
 $newName = $_POST['new_name'];
