@@ -7,7 +7,7 @@
 ### Build Configuration
 - Create a new directory under your home directory. It can be named anything as long as you remember what it is. I just named mine server - it should have a directory structure similar to the following:
 
-![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/3f0a0a2f-1768-47c3-9eb1-cec99bb2b8db)
+![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/5a80419f-f1e9-4958-a947-46818a719a58)
 
 - You should only need to edit these 4 files (docker-compose.yml, add_cat.php, birthday.php, and birthday.html) to get this project working. First, lets mess around with docker-compose.yml. Add the following to the file:
 ```
@@ -21,17 +21,29 @@ services:
     volumes:
       - ./php-files:/var/www/html
 
+  php:
+    build:
+      context: .
+      dockerfile: ./php-dockerfile
+    volumes:
+      - './php-files:/var/www/html'
+
   db:
-    image: mariadb
+    image: mariadb:latest
     environment:
-      MYSQL_ROOT_PASSWORD: <your root password here>
+      MYSQL_ROOT_PASSWORD: password
       MYSQL_DATABASE: pets
-      MYSQL_USER: <your username here>
-      MYSQL_PASSWORD: <your user's password here>
+      MYSQL_USER: miles
+      MYSQL_PASSWORD: password
     ports:
       - "3306:3306"
 ```
 - This will spin up an Apache web server with PHP running using files located in the `./php-files` directory, and will temporarily store them in the `/var/www/html` directory where they would normally be. It also starts up a temporary database instance using the credentials you fill out here, and you can change the database name but since this is pet-related I recommend keeping it the same.
+- All you'll need to add to the `php-dockerfile` file is:
+```
+FROM php:7.4-apache
+RUN docker-php-ext-install mysqli
+```
 - Now, edit the `birthday.html` file and add the following:
 ```
 <html>
