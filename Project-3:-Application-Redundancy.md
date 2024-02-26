@@ -123,34 +123,55 @@ INSERT INTO cats ( name, owner, birth) VALUES
 - birthday.php:
 ```
 <?php
-error_reporting(E_ALL);
-ini_set('display errors', 1);
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+$username = "miles";
+$password = "password";
+$database = "pets";
 
-  $username="miles";
-  $password="password";
-  $database="pets";
+$name = $_POST['name'];
 
-  $name=$_POST['name'];
-  $mysqli=new mysqli('10.0.6.10',$username,$password,$database);
-  $query="SELECT * from cats where name='".$name."'";
-  $result=$mysqli->query($query) or die($mysqli->error.__LINE__);
+$mysqli=new mysqli('10.0.6.10', $username, $password, $database);
 
-  $hostnameQuery = "SELECT @@hostname";
-  $hostnameResult = $mysqli->query($hostnameQuery);
-  $hostnameRow = $hostnameResult->fetch_assoc();
-  $hostname = $hostnameRow['@@hostname'];
+$query = "SELECT * from cats where name='".$name."'";
+$result = $mysqli->query($query) or die($mysqli->error.__LINE__);
 
-  if ($result->num_rows > 0) {
-    while($row=$result->fetch_assoc()) {
-    echo $row['name']."'s birthday is ".$row['birth']."</br>";
+$hostnameQuery = "SELECT @@hostname";
+$hostnameResult = $mysqli->query($hostnameQuery);
+$hostnameRow = $hostnameResult->fetch_assoc();
+$hosttname = $hostnameRow['@@hostname'];
+
+if ($result->num_rows > 0) {
+  while ($row=$result->fetch_assoc()) {
     echo "Database server currently in use: " . $hostname . "</br>";
-      }
-    }
-  else {
-    echo 'NO RESULTS';
-    }
+    echo $row['name']."'s birthday is ".$row['birth']."</br>";
   }
+}
+else {
+  echo 'NO RESULTS';'
+}
+?>
+
+```
+- add_cat.php:
+```
+<?php
+
+$username = "miles";
+$password = "password";
+$database = "pets";
+
+$newName = $_POST['new_name'];
+$newOwner= $_POST['new_owner'];
+$newBirth= $_POST['new_birth'];
+
+$mysqli = new mysqli('localhost', $username, $password, $database);
+$query = "INSERT INTO cats (name, owner, birth) VALUES ('$newName', '$newOwner', '$newBirth')";
+
+$mysqli->query($query) or die($mysqli->error.__LINE__);
+
+$mysqli->close();
+
+header("Location: birthday.html");
+exit();
 ?>
 
 ```
@@ -158,13 +179,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 ```
 <html>
 <body>
-<form action="birthday.php" method="post">
-Look up your cat's birthday! </br>
-Cats Name: <input type="text" name="name"></br>
-<input type="Submit">
-</form>
+  <form action="birthday.php" method="post">
+    Currently running web interface on: (web server name here) </br> 
+    Look up your cat's birthday! </br>
+    Cats Name: <input type="text" name="name"></br>
+    <input type="Submit">
+  </form>
+
+  <form action="add_cat.php" method="post">
+    Add a new cat:</br>
+    Cat's Name: <input type="text" name="new_name"></br>
+    Owner's Name: <input type="text" name="owner_name"></br>
+    Cat's Birthday (YYYY-MM-DD): <input type="text" name="birthday"></br>
+    <input type="Submit" value="Add Cat">
+  </form>
 </body>
 </html>
+
 
 ```
 
