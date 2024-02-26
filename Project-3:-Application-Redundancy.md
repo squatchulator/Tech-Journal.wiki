@@ -123,36 +123,34 @@ INSERT INTO cats ( name, owner, birth) VALUES
 - birthday.php:
 ```
 <?php
-//Enable error reporting
 error_reporting(E_ALL);
 ini_set('display errors', 1);
-//Only run the query if it's a valid POST request
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-//Set the vars used for your DB connection, using new acct creds
+
   $username="miles";
   $password="password";
   $database="pets";
-//Acquire the Cat's name from your html POST
+
   $name=$_POST['name'];
-//Establish MySQL connection called $mysqli
   $mysqli=new mysqli('10.0.6.10',$username,$password,$database);
-//Define your query - pay close attention to ' and "!
   $query="SELECT * from cats where name='".$name."'";
-//Run query - result is returned as a resource id
-//If query has error, _LINE_ will print the error from mysql
   $result=$mysqli->query($query) or die($mysqli->error.__LINE__);
 
-//Resource id results must be interpreted
-//This while loop will run thru the results row by row & echo name & birth fields
-if ($result->num_rows > 0) {
-  while($row=$result->fetch_assoc()) {
-  echo $row['name']."'s birthday is ".$row['birth']."</br>";
-  }
-  }
+  $hostnameQuery = "SELECT @@hostname";
+  $hostnameResult = $mysqli->query($hostnameQuery);
+  $hostnameRow = $hostnameResult->fetch_assoc();
+  $hostname = $hostnameRow['@@hostname'];
+
+  if ($result->num_rows > 0) {
+    while($row=$result->fetch_assoc()) {
+    echo $row['name']."'s birthday is ".$row['birth']."</br>";
+    echo "Database server currently in use: " . $hostname . "</br>";
+      }
+    }
   else {
-  echo 'NO RESULTS';
+    echo 'NO RESULTS';
+    }
   }
-}
 ?>
 
 ```
