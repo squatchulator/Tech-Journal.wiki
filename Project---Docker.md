@@ -8,6 +8,7 @@
 - Follow the setup commands listed in [this](https://github.com/squatchulator/Tech-Journal/wiki/Lab-02%3A-Docker) lab, all the way down to the Containerized Wordpress section.
 
 - Create a new directory under your home directory. It can be named anything as long as you remember what it is. I just named mine server - it should have a directory structure similar to the following:
+
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/3f0a0a2f-1768-47c3-9eb1-cec99bb2b8db)
 
 - You should only need to edit these 4 files (docker-compose.yml, add_cat.php, birthday.php, and birthday.html) to get this project working. First, lets mess around with docker-compose.yml. Add the following to the file:
