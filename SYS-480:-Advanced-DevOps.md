@@ -11,3 +11,4 @@
 - [[Milestone 2: AD]]
 - [[Milestone 3: vCenter]]
 - [[Milestone 4: vCenter AD, PowerCLI, and Linked Clones]]
+- [[Milestone 5: 480.psm1]]
