@@ -1,8 +1,7 @@
 # Lab 03: Git + Linux SSH Script
 
 
-- On web01, run `ssh-keygen -t rsa -C "<new user>"`. Leave everything default. Now navigate to your public-keys folder for this project, and run `cp ~/.ssh/id_rsa.pub .` to copy the public key to our Git repo.
-- 
+- For this project we use a looooot of Git syntax. This is all essentially burned into my brain from my 2 years in the Game Program here at Champlain, so I figured it would be pretty redundant to include all the syntax of cloning and pulling and fetching here. Getting this script to work properly was super time consuming for me. I think the issue I kept running into is rather than using the Github public key that we had uploaded and generated from Web01, I wanted to go the route of making a new keypair and copying it over to the client via the script, which was very hard to get working. Manually making the keypairs worked so I was unsure what the issue was until I adjusted my script to use the repo pubkey and adjusted the permissions of the authorized_keys file, and I was able to get it working! 
 
 
 ## Setting up passwordless SSH
