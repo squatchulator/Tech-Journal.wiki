@@ -1,5 +1,5 @@
 # Project 4: Wireguard
-
+> NOTE: See items marked as **Deliverable** for deliverables.
 
 - First, get into AWS and create a new instance. Create it with these specs:
   - t2 micro
@@ -35,10 +35,15 @@ wg set wg0 peer <aws pub key> allowed-ips 10.0.101.1/32 endpoint ec2-<public ip>
 - Go into these conf files and add the Address field. On AWS, set the address to 10.0.101.1, and on ubuntu set itt to 10.0.101.2 and add a PersistentKeepAlive = 25 to the bottom.
 - To start wg, run `wg-quick up wg0` and to stop it, replace with down. You can see status with `wg show`. If it tells you it already exists, just run `ip link delete wg0`.
 - At this point, you should be able to SSH like the following:
+
+**Deliverable 1: Successful VPN SSH:**
+
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/77d2ea48-179f-4a08-97bb-482d0cc06524)
 
 - Now we will set up a webserver to test. Install apache2 on AWS, and create a new index.html file in the `/var/www/html` directory. Update the file `/etc/apache2/ports.conf` to listen on port 8080 rather than port 80 (change 80 to 8080 in /etc/apache2/sites-enabled/000-default.conf as well), and then start the apache2 service. Try to curl the webpage to ensure it works. (NOTE: don't need to inclue the 8080 port in curl.)
 - On xubuntu-lan, you should now be able to curl the web server via the 10.0.101.1:8080 address.
+
+**Deliverable 2: Screenshot of HTTP Curl over VPN on port 8080:**
 
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/55395e80-b2e2-4f03-a3bc-579c5878f062)
 
@@ -60,5 +65,7 @@ sysctl -w net.ipv4.ip_forward=1
 sysctl -p
 ```
 - You should be able to curl your VRRP for the OPT network to see your internal web servers and their load balancing!
+
+**Deliverable 3: Curl on Internal LAN HAProxy Load Balanced Web Servers over VPN:**
 
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/0f0fcc85-0bad-4996-b25c-ea45e7706218)
