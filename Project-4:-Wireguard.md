@@ -43,3 +43,22 @@ wg set wg0 peer <aws pub key> allowed-ips 10.0.101.1/32 endpoint ec2-<public ip>
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/55395e80-b2e2-4f03-a3bc-579c5878f062)
 
 
+- Now add these commands at the bottom of the Interface section on AWS's wg0.conf:
+```
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE 
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE 
+(ALSO add 10.0.6.0/24 as an additional AllowedIPs!!)
+```
+- Add the following to xubuntu-lan's conf:
+```
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE
+```
+- On both boxes, run:
+```
+sysctl -w net.ipv4.ip_forward=1
+sysctl -p
+```
+- You should be able to curl your VRRP for the OPT network to see your internal web servers and their load balancing!
+
+![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/0f0fcc85-0bad-4996-b25c-ea45e7706218)
