@@ -103,3 +103,20 @@ wks01-miles
 ansible_shell_type=powershell
 ```
 - Try pinging using `ansible windows -i inventory.txt -m win_ping -u miles.cummings-adm@miles.local --ask-pass`
+- Now make a new file in the roles folder called `windows_software.yml`. Add the following:
+```
+---
+- name: Install Windows Applications
+  hosts: windows
+  tasks:
+    - name: Install Firefox, 7zip, and Notepad++
+      win_chocolatey:
+        name:
+        - firefox
+        - 7zip
+        - notepadplusplus
+        state: present
+
+```
+- For this to work, chocolatey needs to be manaully installed on the endpoint because chocolatey has a bug where it sometimes fails to add itself to the PATH variable when installed through Ansible. 
+- Now if you SSH into the Windows box, you should be able to run `C:\ProgramData\chocolatey\bin\choco.exelist` to see the apps installed through chocolatey.
