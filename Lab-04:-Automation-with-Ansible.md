@@ -91,3 +91,15 @@ Start-Service sshd
 Set-Service -Name sshd -StartupType 'Automatic'
 ```
 - NOTE: this service straight up does not exist on MGMT01. I tried installing it with different syntax, tried running wism.exe to see available features, and nothing even related to openssh existed.
+- Once it's set up, make the inventory.txt file look like this:
+```
+[apache]
+ansible01-miles
+[webmin]
+ansible02-miles
+[windows]
+wks01-miles
+[windows:vars]
+ansible_shell_type=powershell
+```
+- Try pinging using `ansible windows -i inventory.txt -m win_ping -u miles.cummings-adm@miles.local --ask-pass`
