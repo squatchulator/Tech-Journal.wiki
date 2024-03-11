@@ -84,4 +84,10 @@ ls roles/ (should return semuadmin.webmin)
 ```
 - Should be able to visit it right away!
 
-
+- Head to mgmt01 and make sure the OpenSSH server service is running. If not, run:
+```
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType 'Automatic'
+```
+- NOTE: this service straight up does not exist on MGMT01. I tried installing it with different syntax, tried running wism.exe to see available features, and nothing even related to openssh existed.
