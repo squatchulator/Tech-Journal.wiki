@@ -72,3 +72,16 @@ ls roles/ (should return semuadmin.webmin)
 
 ```
 - To execute it, hit em with a `ansible-playbook -i inventory.txt webmin.yml`
+- Once it's done, on WKS-01 go to ansible02-miles:10000 and log in using your root credentials. 
+- Apache playbook (add Apache tag to ansible01-miles and run `ansible-galaxy role install geerlingguy.apache`):
+```
+---
+- name: apache SYS265
+  hosts: apache
+  become: true
+  roles:
+    - geerlingguy.apache
+```
+- Should be able to visit it right away!
+
+
