@@ -6,5 +6,6 @@ WAN IP: 10.0.17.102
 - [[Lab 01: Network Management]]
 - [[Lab 02: Docker]]
 - [[Lab 03: Git + Linux SSH Script]]
+- [[Lab 04: Automation with Ansible]]
 
 - [[Project - Docker]]
