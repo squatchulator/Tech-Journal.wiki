@@ -106,3 +106,6 @@ pip3 install pyOpenSSL
 pip3 install requests_oauthlib
 ```
 - Now we can run the script with `python3 webapp.py`. Head to https://127.0.0.1:5000 in a browser, and some JSON content about your Github profile should load!
+
+
+- D3: In this post request, I found my github password in clear text which is pretty crazy. It showed my username as well, and my client ID for the Oauth app was there too.
