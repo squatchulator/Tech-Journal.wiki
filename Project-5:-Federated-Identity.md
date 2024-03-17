@@ -12,8 +12,8 @@ pip3 install virtualenvwrapper
 - This should install Flask for us. Create a new directory called `oauthlab` and cd into it, also creating a new file called `creds.json` and putting the following in it:
 ```
 {
-    "client_id":"<your client id>",
-    "client_secret":"<your client secret>",
+    "client_id":"0200b9fa5cb2b41bf4b9",
+    "client_secret":"8421f50eb8ddad5630e7ed55ad382df83be32364",
     "authorization_base_url":"https://github.com/login/oauth/authorize",
     "token_url":"https://github.com/login/oauth/access_token"
 }
