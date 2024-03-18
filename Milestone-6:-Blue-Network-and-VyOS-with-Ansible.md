@@ -5,7 +5,7 @@
   - Get the IP, name, and MAC address from the 1st interface of a VM
   - Start/Stop VMs
   - Set the network for VM interfaces
-- Modified script can be found [here](temp). This includes all the requirements above. All of the functions were starting to get overwhelming and there was no way to visualize what I was doing, so I created 2 new functions to manage a UI for all of these PowerCLI functions called Main, which runs the menu that branches out to the other functions, and Show-Menu which handles per-VM options like creating a linked clone and power management based on what VM you picked.
+- Modified script can be found [here](https://github.com/squatchulator/Miles/blob/main/480/modules/480-utils/480-utils.psm1). This includes all the requirements above. All of the functions were starting to get overwhelming and there was no way to visualize what I was doing, so I created 2 new functions to manage a UI for all of these PowerCLI functions called Main, which runs the menu that branches out to the other functions, and Show-Menu which handles per-VM options like creating a linked clone and power management based on what VM you picked.
 
 ## Ansible
 - To get Ansible installed and configured for our environmnet, the following commands need to be run:
