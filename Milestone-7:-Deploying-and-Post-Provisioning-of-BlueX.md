@@ -1,5 +1,7 @@
 # Milestone 7: Deploying and Post Provisioning of BlueX Linux Servers
 
+Updated scripts can be found [here](https://github.com/squatchulator/Miles/tree/main/480/ansible).
+
 - First step is to download the minimal version of the Rocky Linux 9.1 ISO from their [archive](https://dl.rockylinux.org/vault/rocky/9.1/isos/x86_64/). Go to ESXi (NOT vCenter, doesn't work with untrusted certs) and head over to your datastore where the ISO folder is located, and upload the Rocky 9.1 ISO.
 - Create a new base vm called `rocky.base` in your `BASEVM` folder. It should have specs similar to this (NOTE: Make sure it's thin provisioned!):
 
