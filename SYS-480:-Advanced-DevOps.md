@@ -13,3 +13,4 @@
 - [[Milestone 4: vCenter AD, PowerCLI, and Linked Clones]]
 - [[Milestone 5: 480.psm1]]
 - [[Milestone 6: Blue Network and VyOS with Ansible]]
+- [[Milestone 7: Deploying and Post Provisioning of BlueX]]
