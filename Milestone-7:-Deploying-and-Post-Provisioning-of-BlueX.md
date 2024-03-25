@@ -165,4 +165,95 @@ linux:
 
 
 
-- Create 2 new linked clones of the Ubuntu Server base image via your 480utils script. Rename the two to `UbuntuClone-1` and `UbuntuClone-2` to keep the naming scheme consistent, and put them on the Blue network so that they get DHCP addresses.
+- Create 2 new linked clones of the Ubuntu Server base image via your 480utils script. Rename the two to `UbuntuClone-1` and `UbuntuClone-2` to keep the naming scheme consistent, and put them on the Blue network so that they get DHCP addresses (NOTE: You'll have to manually create deployer users on both. Set hostnames as well.)
+- Create 3 new files. One will be in your Inventory folder named `ubuntu-linux.yml`, and two will be in your Ansible directory named `ubuntu-playbook.yml` and `ubuntu-netplan.j2`. 
+- Populate `ubuntu-linux.yml` with the following:
+```
+linux:
+  hosts:
+  children:
+    ubuntu:
+      hosts:
+        10.0.5.78:
+          hostname: UbuntuClone-1
+          lan_ip: 10.0.5.13
+        10.0.5.79:
+          hostname: UbuntuClone-2
+          lan_ip: 10.0.5.14
+      vars:
+        device: ens160
+  vars:
+    ansible_user: deployer
+    public_key: "<your public key>"
+    prefix: 24
+    gateway: 10.0.5.2
+    name_server: 10.0.5.5
+    domian: blue1.local
+
+```
+- Put the following into `ubuntu-playbook.yml`:
+```
+- name: ubuntu config
+  hosts: ubuntu
+  tasks:
+    - name: create the .ssh directory if not present
+      file:
+        path: "/home/{{ ansible_user }}/.ssh"
+        state: directory
+        mode: 0700
+    - name: create the authorized_keys file
+      file:
+        path: "/home/{{ ansible_user }}/.ssh/authorized_keys"
+        state: touch
+        mode: '0600'
+    - name: copy over key block and append to authorized_keys
+      blockinfile:
+        dest: "/home/{{ ansible_user }}/.ssh/authorized_keys"
+        block: "{{ public_key }}"
+    - name: create sudoers dropin file for 480
+      file:
+        path: /etc/sudoers.d/480
+        state: touch
+        mode: 0440
+      become: yes
+    - name: create a drop in entry in /etc/sudoers.d/480
+      blockinfile:
+        dest: /etc/sudoers.d/480
+        block: "{{ ansible_user }}  ALL=(ALL)  NOPASSWD: ALL"
+      become: yes
+    - name: set the hostname
+      hostname:
+        name: "{{ hostname }}"
+      become: yes
+
+    - name: add host to hosts file
+      lineinfile:
+        path: /etc/hosts
+        line: '127.0.1.1  {{ hostname}}'
+      become: yes
+
+    - name: configure netplan
+      when: ansible_distribution == 'Ubuntu'
+      template:
+        src: ubuntu-netplan.j2
+        dest: /etc/netplan/00-installer-config.yaml
+      become: yes
+
+    - name: reboot ubuntu servers and apply netplan
+      when: ansible_distribution == 'Ubuntu'
+      shell: netplan apply && sleep 5 && shutdown -r now
+      become: yes
+      async: 1
+      poll: 0
+```
+- And finally, put the following Netplan configuration into `ubuntu-netplan.j2`:
+```
+network:
+  version: 2
+  ethernets:
+    {{ device }}:
+      addresses: [{{ lan_ip }}/{{ prefix }}]
+      gateway4: {{ gateway }}
+      nameservers:
+        addresses: [{{ name_server }}, {{ gateway }}]
+```
