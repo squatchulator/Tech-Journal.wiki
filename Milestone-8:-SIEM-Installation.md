@@ -1,0 +1,6 @@
+# Milestone 8: SIEM Installation
+
+- Download an ISO of Windows 10 from [here](https://www.microsoft.com/en-us/software-download/windows10ISO) - this is where our agent will be installed and where our logs will be shipped to our SIEM from. Upload it to ESXi. (NOTE: Website will try to make you download their smelly imager if you're on Windows)
+- Create a linked clone with the Ubuntu image - you will probably need to give it more resources to have Elastic run efficiently on it. Run your Ubuntu playbook from the last milestone in order to get it set up for use. Make sure to comment out the other two endpoints (UbuntuClone 1 & 2) and add in an entry for your new box. Remember you need to manually set up a deployer account!
+- Create a fresh VM through the GUI for Windows 10, doesn't need to be anything special spec-wise but make sure it's thin provisioned. Should be on the Blue network as well. Boot it up and let it eat up a DHCP address for now.
+- Once both are set up and ready to have things installed, take a base snapshot.
