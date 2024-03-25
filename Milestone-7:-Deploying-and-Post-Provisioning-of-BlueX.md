@@ -162,3 +162,7 @@ linux:
 ```
 - Run your `Get-IP` command using `Get-IP -vmName "RockyClone-*" -vcenter_server "vcenter.miles.local"`, check the IPs, and then execute your playbook with `ansible-playbook -i ansible/inventory/linux.yml --ask-pass ansible/rocky-playbook.yml -K`. Once finished, it will take a second for your VMs to reboot and apply their new IPs. Run the `Get-IP` command above again to verify they've changed after a minute or two. 
 - Once you have new addresses, try running `ssh deployer@10.0.5.x` to SSH into one of the machines - you should not be prompted for a password!
+
+
+
+- Create 2 new linked clones of the Ubuntu Server base image via your 480utils script. Rename the two to `UbuntuClone-1` and `UbuntuClone-2` to keep the naming scheme consistent, and put them on the Blue network so that they get DHCP addresses.
