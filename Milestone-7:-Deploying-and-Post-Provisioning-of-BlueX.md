@@ -257,3 +257,4 @@ network:
       nameservers:
         addresses: [{{ name_server }}, {{ gateway }}]
 ```
+- Execute your playbook with `ansible-playbook -i ansible/inventory/ubuntu-linux.yml --ask-pass ansible/ubuntu-playbook.yml -K` - you should be able to passwordlessly SSH into these boxes too.
