@@ -71,3 +71,92 @@ vyos:
     ansible_user: vyos
 ```
 - Now run the playbook with `ansible-playbook -i ansible/inventory/fw-blue1-vars.yml --user vyos --ask-pass ansible/blue-config.yml` - to verify this worked, run `show config` on blue1-fw and you should see a DHCP server configuration that matches your file!
+
+
+
+- Create 2 new files, one in the Inventory folder (`linux.yml`) and one in the Ansible folder (`rocky-playbook.yml`). 
+- In a terminal, run a `ssh-keygen -t rsa -b 2048`. Make note of the public key. Add the following to `linux.yml`, adding in the public key found in the `id_rsa.pub` file you just generated in your xUbuntu's `.ssh` folder:
+```
+linux:
+  hosts:
+  children:
+    rocky:
+      hosts:
+        10.0.5.75:
+          hostname: RockyClone-1
+          lan_ip: 10.0.5.10
+        10.0.5.76:
+          hostname: RockyClone-2
+          lan_ip: 10.0.5.11
+        10.0.5.77:
+          hostname: RockyClone-3
+          lan_ip: 10.0.5.12
+      vars:
+        device: ens33
+
+  vars:
+    public_key: "<your public key>"
+    ansible_user: deployer
+    prefix: 24
+    gateway: 10.0.5.2
+    name_server: 10.0.5.5
+    domian: blue1.local
+```
+- After doing this, throw the following in `rocky-playbook.yml`:
+```
+- name: rocky config
+  hosts: rocky
+  tasks:
+    - name: create the .ssh directory if not present
+      file:
+        path: "/home/{{ ansible_user }}/.ssh"
+        state: directory
+        mode: 0700
+    - name: create the authorized_keys file
+      file:
+        path: "/home/{{ ansible_user }}/.ssh/authorized_keys"
+        state: touch
+        mode: '0600'
+    - name: copy over key block and append to authorized_keys
+      blockinfile:
+        dest: "/home/{{ ansible_user }}/.ssh/authorized_keys"
+        block: "{{ public_key }}"
+    - name: create sudoers dropin file for 480
+      file:
+        path: /etc/sudoers.d/480
+        state: touch
+        mode: 0440
+      become: yes
+    - name: create a drop in entry in /etc/sudoers.d/480
+      blockinfile:
+        dest: /etc/sudoers.d/480
+        block: "{{ ansible_user }}  ALL=(ALL)  NOPASSWD: ALL"
+      become: yes
+    - name: set the hostname
+      hostname:
+        name: "{{ hostname }}"
+      become: yes
+
+    - name: add host to hosts file
+      lineinfile:
+        path: /etc/hosts
+        line: '127.0.1.1  {{ hostname}}'
+      become: yes
+    - name: run nmcli
+      nmcli: 
+        conn_name: "{{device}}"
+        ip4: "{{lan_ip}}/24"
+        gw4: "{{gateway}}"
+        state: present
+        type: ethernet
+        dns4:
+          - "{{name_server}}"
+          - "{{gateway}}"
+        method4: manual
+      become: yes
+    - name: bounce the box
+      shell: "sleep 5 && shutdown -r"
+      become: yes
+      async: 1
+      poll: 0
+```
