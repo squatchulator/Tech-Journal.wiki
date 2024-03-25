@@ -160,3 +160,5 @@ linux:
       async: 1
       poll: 0
 ```
+- Run your `Get-IP` command using `Get-IP -vmName "RockyClone-*" -vcenter_server "vcenter.miles.local"`, check the IPs, and then execute your playbook with `ansible-playbook -i ansible/inventory/linux.yml --ask-pass ansible/rocky-playbook.yml -K`. Once finished, it will take a second for your VMs to reboot and apply their new IPs. Run the `Get-IP` command above again to verify they've changed after a minute or two. 
+- Once you have new addresses, try running `ssh deployer@10.0.5.x` to SSH into one of the machines - you should not be prompted for a password!
