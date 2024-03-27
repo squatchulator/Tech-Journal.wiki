@@ -1,6 +1,6 @@
 # Milestone 8: SIEM Installation
 ### Worked on this project collaboratively with: 
-> 
+> Jacob Mayotte, David Thomsen, Maxwell Berry, Benji Gifford, 
 
 - To get Wazuh deployed on a remote system, we need to do some prep first. Download the CentOS 7 2009 Minimal ISO from the CentOS official website and upload it to your ESXi. 
 - Once finished, create 2 new VMs; one called `Wazuh-01` and one called `Wks-01`. Give them some pretty standard specs and put them on the Blue network.
