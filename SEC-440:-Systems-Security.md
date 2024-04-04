@@ -13,3 +13,4 @@
 - [[Project 4: Wireguard]]
 - [[Project 5: Federated Identity]]
 - [[Project 6: Windows Admin Center]]
+- [[Project 7: SELinux]]
