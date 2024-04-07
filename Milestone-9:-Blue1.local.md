@@ -15,7 +15,7 @@ Unblock-File windows-prep.ps1
 ```
 D:\setup.exe /v "/qn REBOOT=R"
 ```
-
+- Take snapshots named "Base" as well for both.
 
 - Once this is all done (and it will take a long time), run your 480-utils to make a linked clone of the Server Core base image named `dc-blue1`. This is gonna be our domain controller for Blue!
 - Also start the VM up using your script once it's made. 
