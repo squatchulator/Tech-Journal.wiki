@@ -15,3 +15,4 @@
 - [[Milestone 6: Blue Network and VyOS with Ansible]]
 - [[Milestone 7: Deploying and Post Provisioning of BlueX]]
 - [[Milestone 8: SIEM Installation]]
+- [[Milestone 9: Blue1.local]]
