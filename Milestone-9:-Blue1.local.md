@@ -2,10 +2,16 @@
 
 - Firsts steps here are to make two new sysprepped VMs, one with Windows Server Core 2019 and one with Windows 10 LTSC. 
   - For the Windows 10 one, leaving things as defaults is fine because it really doesn't need to do much. 
-  - For the Server Core one, give it a little more juice. MAKE SURE TO THIN PROVISION THESE.
+  - For the Server Core one, give it a little more juice. MAKE SURE TO THIN PROVISION THESE. Update it and do all that fun stuff first too. You might need to manually set an alternate DNS server to do anything internet-related though.
   - Make sure to install VMWare tools before sysprepping as well. Sysprepping can be done with:
 ```
+powershell (only need to run this first on Server Core)
+# Run in Admin window on Windows 10, and set execution policy
 wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1 -o windows-prep.ps1
 Unblock-File windows-prep.ps1
 ./windows-prep.ps1
+```
+  - To get VMWare tools on Server Core, mount it and run:
+```
+D:\setup.exe /v "/qn REBOOT=R"
 ```
