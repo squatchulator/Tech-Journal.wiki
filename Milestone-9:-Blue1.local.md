@@ -15,3 +15,12 @@ Unblock-File windows-prep.ps1
 ```
 D:\setup.exe /v "/qn REBOOT=R"
 ```
+
+
+- Once this is all done (and it will take a long time), run your 480-utils to make a linked clone of the Server Core base image named `dc-blue1`. This is gonna be our domain controller for Blue!
+- Also start the VM up using your script once it's made. 
+- Add a new function to the script called `Set-StaticIP` which will do exactly what you think it'll do. We want to set our DC's IP to be static (10.0.5.5). The new function can look something like this:
+```
+
+```
+- It will set the default gatway, the subnet mask, and the appropriate DNS server for this VM. 
