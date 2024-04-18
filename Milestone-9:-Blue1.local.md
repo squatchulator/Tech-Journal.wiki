@@ -49,7 +49,88 @@ function Set-StaticIP {
 ```
 - It will set the default gatway, the subnet mask, and the appropriate DNS server for this VM. 
 
-- Now, we need to create some new Ansible files. 
+- Now, we need to create some new Ansible files. Name them `windows.yml` (our inventory file), and `blue-provision.yml`. Place them in the appropriate folders as shown in the directory structure below:
+
+![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/44c9a62f-7148-403b-8638-780cd3808b92)
+ 
+- Contents of `blue-provision.yml`:
+```
+---
+- name: windows server provisioning
+  hosts: servers
+  vars_prompt:
+    - name: ansible_dc_password
+      prompt: "Enter local admin password"
+      private: yes
+
+  tasks:
+    - name: change admin user password
+      ansible.windows.win_shell: |
+        net user Administrator "{{ ansible_dc_password }}"
+
+    - name: set new hostname
+      ansible.windows.win_hostname:
+        name: dc-blue1
+
+    - name: create blue.local domain
+      ansible.windows.win_domain:
+        hostname: dc-blue1
+        domain_name: blue.local
+        dns_domain_name: blue.local
+        safe_mode_password: "{{ ansible_dc_password }}"
+        
+    - name: force reboot
+      ansible.windows.win_reboot:
+        reboot_timeout: 600
+
+    - name: add dns forwarder
+      ansible.windows.win_shell: Add-DnsServerForwarder -IPAddress 1.1.1.1
+
+    - name: promote to domain controller
+      ansible.windows.win_domain_controller:
+        dns_domain_name: blue.local
+        domain_log_path: 'C:\\Windows\\NTDS'
+        domain_admin_password: "{{ ansible_dc_password }}"
+        safe_mode_password: "{{ ansible_dc_password }}"
+        domain_admin_user: blue.local\\Administrator
+        local_admin_password: "{{ ansible_dc_password }}"
+        sysvol_path: 'C:\\Windows\\SYSVOL'
+        install_dns: yes
+        state: domain_controller
+        read_only: no
+        site_name: Default-First-Site-Name
+
+    - name: build ou structure
+      ansible.windows.win_shell: |
+        New-ADOrganizationalUnit -Name "Accounts" -Path "DC=BLUE,DC=local"
+        New-ADOrganizationalUnit -Name "Groups" -Path "DC=BLUE,DC=local"
+        New-ADOrganizationalUnit -Name "Computers" -Path "DC=BLUE,DC=local"
+        New-ADOrganizationalUnit -Name "Servers" -Path "DC=BLUE,DC=local"
+        New-ADOrganizationalUnit -Name "Workstations" -Path "DC=BLUE,DC=local"
+        New-ADOrganizationalUnit -Name "Blue" -Path "DC=BLUE,DC=local"
+
+    - name: force reboot
+      ansible.windows.win_reboot:
+        reboot_timeout: 600
+
+```
+- Contents of `windows.yml`:
+```
+all:
+  children:
+    servers:
+      hosts:
+        dc-blue1:
+          ansible_user: Administrator
+          ansible_password: "{{ ansible_dc_password }}"
+          ansible_connection: winrm
+          ansible_host: 10.0.5.5
+          ansible_winrm_transport: basic
+          ansible_winrm_port: 5985
+          ansible_winrm_server_cert_validation: ignore
+
+```
+
 - Some actions first need to be run on the Windows server in order to get the playbook running. Thanks to [this](https://groups.google.com/g/ansible-project/c/vjNV8iRt2Bs?pli=1) forum post, I was able to diagnose an issue in which WinRM would refuse authentication if unless it was encrypted. To allow Ansible WinRM basic authentication, run the following in Powershell on DC-blue1:
 ```
 Set-Item -Path WSMan:\localhost\Service\Auth\Basic -Value $true
