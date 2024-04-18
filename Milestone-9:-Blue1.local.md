@@ -138,3 +138,8 @@ winrm set winrm/config/service '@{AllowUnencrypted="true"}'
 Set-ExecutionPolicy Unrestricted
 Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
 ```
+- Once all this setup is completed, run the playbook using the following:
+```
+ansible-playbook -i ansible/inventory/windows.yml --ask-pass ansible/blue-provision.yml -K
+```
+- It will reboot a few times and will take a while, but at the end you should be able to SSH into `Administrator@blue.local@10.0.5.5` and perform the associated check commands!
