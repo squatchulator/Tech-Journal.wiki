@@ -21,7 +21,29 @@ D:\setup.exe /v "/qn REBOOT=R"
 - Also start the VM up using your script once it's made. 
 - Add a new function to the script called `Set-StaticIP` which will do exactly what you think it'll do. We want to set our DC's IP to be static (10.0.5.5). The new function can look something like this:
 ```
+function Set-StaticIP {
+    param(
+        [string] $vmName
+    )
 
+    $password = Read-Host "Passowrd for deployer user: " -AsSecureString
+    $ipAddress = Read-Host "Enter the IP address"
+    $subnetMask = Read-Host "Enter the subnet mask"
+    $dnsPrimary = Read-Host "Enter the primary DNS server"
+    $dnsAlternate = Read-Host "Enter the alternate DNS server"
+    $gateway = Read-Host "Enter the default gateway"
+
+    # Got some help from David on this one, apparently WSMan is required for this and we don't have access to those libraries.
+    # A working solution he showed me is to use the Invoke-VMScript function rather than Invoke-Command to pass commands.
+    $setAddr = "netsh interface ipv4 set address Ethernet0 static $ipAddress $subnetMask $gateway"
+    $setDnsP = "netsh interface ipv4 add dnsserver Ethernet0 address=$dnsPrimary index=1"
+    $setDnsA = "netsh interface ipv4 add dnsserver Ethernet0 address=$dnsAlternate index=2"
+
+    
+    Invoke-VMScript -ScriptText $setAddr -VM $vmName -GuestUser deployer -GuestPassword $password
+    Invoke-VMScript -ScriptText $setDnsP -VM $vmName -GuestUser deployer -GuestPassword $password
+    Invoke-VMScript -ScriptText $setDnsA -VM $vmName -GuestUser deployer -GuestPassword $password
+}
 ```
 - It will set the default gatway, the subnet mask, and the appropriate DNS server for this VM. 
 
