@@ -54,4 +54,6 @@ function Set-StaticIP {
 ```
 Set-Item -Path WSMan:\localhost\Service\Auth\Basic -Value $true
 winrm set winrm/config/service '@{AllowUnencrypted="true"}'
+Set-ExecutionPolicy Unrestricted
+Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
 ```
