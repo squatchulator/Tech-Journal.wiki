@@ -24,3 +24,10 @@ D:\setup.exe /v "/qn REBOOT=R"
 
 ```
 - It will set the default gatway, the subnet mask, and the appropriate DNS server for this VM. 
+
+- Now, we need to create some new Ansible files. 
+- Some actions first need to be run on the Windows server in order to get the playbook running. Thanks to [this](https://groups.google.com/g/ansible-project/c/vjNV8iRt2Bs?pli=1) forum post, I was able to diagnose an issue in which WinRM would refuse authentication if unless it was encrypted. To allow Ansible WinRM basic authentication, run the following in Powershell on DC-blue1:
+```
+Set-Item -Path WSMan:\localhost\Service\Auth\Basic -Value $true
+winrm set winrm/config/service '@{AllowUnencrypted="true"}'
+```
