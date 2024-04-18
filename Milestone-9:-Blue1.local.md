@@ -33,7 +33,9 @@ function Set-StaticIP {
     $dnsAlternate = Read-Host "Enter the alternate DNS server"
     $gateway = Read-Host "Enter the default gateway"
 
-    # Got some help from David on this one, apparently WSMan is required for this and we don't have access to those libraries.
+    # Got some help from David on this one, apparently WSMan is required for this and we didn't have access to those libraries.
+    # At this point, after figuring out the basic auth issue later on, I could probably replace this with the solution in
+    # the lab, but this works well so I am going to leave it as it doesn't require additional configuration. 
     # A working solution he showed me is to use the Invoke-VMScript function rather than Invoke-Command to pass commands.
     $setAddr = "netsh interface ipv4 set address Ethernet0 static $ipAddress $subnetMask $gateway"
     $setDnsP = "netsh interface ipv4 add dnsserver Ethernet0 address=$dnsPrimary index=1"
