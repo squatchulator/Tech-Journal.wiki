@@ -1,5 +1,6 @@
 # Milestone 9: Blue.local
 
+### Base Image Creation
 - Firsts steps here are to make two new sysprepped VMs, one with Windows Server Core 2019 and one with Windows 10 LTSC. 
   - For the Windows 10 one, leaving things as defaults is fine because it really doesn't need to do much. 
   - For the Server Core one, give it a little more juice. MAKE SURE TO THIN PROVISION THESE. Update it and do all that fun stuff first too. You might need to manually set an alternate DNS server to do anything internet-related though.
@@ -17,6 +18,7 @@ D:\setup.exe /v "/qn REBOOT=R"
 ```
 - Take snapshots named "Base" as well for both.
 
+### Creating the new Domain Controller
 - Once this is all done (and it will take a long time), run your 480-utils to make a linked clone of the Server Core base image named `dc-blue1`. This is gonna be our domain controller for Blue!
 - Also start the VM up using your script once it's made. 
 - Add a new function to the script called `Set-StaticIP` which will do exactly what you think it'll do. We want to set our DC's IP to be static (10.0.5.5). The new function can look something like this:
@@ -49,6 +51,14 @@ function Set-StaticIP {
 ```
 - It will set the default gatway, the subnet mask, and the appropriate DNS server for this VM. 
 
+### Domain Provisioning with Ansible
+- Some actions first need to be run on the Windows server in order to get the playbook running. Thanks to [this](https://groups.google.com/g/ansible-project/c/vjNV8iRt2Bs?pli=1) forum post, I was able to diagnose an issue in which WinRM would refuse authentication if unless it was encrypted. To allow Ansible WinRM basic authentication, run the following in Powershell on DC-blue1:
+```
+Set-Item -Path WSMan:\localhost\Service\Auth\Basic -Value $true
+winrm set winrm/config/service '@{AllowUnencrypted="true"}'
+Set-ExecutionPolicy Unrestricted
+Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
+```
 - Now, we need to create some new Ansible files. Name them `windows.yml` (our inventory file), and `blue-provision.yml`. Place them in the appropriate folders as shown in the directory structure below:
 
 ![image](https://github.com/squatchulator/Tech-Journal/assets/101014627/44c9a62f-7148-403b-8638-780cd3808b92)
@@ -130,15 +140,7 @@ all:
           ansible_winrm_server_cert_validation: ignore
 
 ```
-
-- Some actions first need to be run on the Windows server in order to get the playbook running. Thanks to [this](https://groups.google.com/g/ansible-project/c/vjNV8iRt2Bs?pli=1) forum post, I was able to diagnose an issue in which WinRM would refuse authentication if unless it was encrypted. To allow Ansible WinRM basic authentication, run the following in Powershell on DC-blue1:
-```
-Set-Item -Path WSMan:\localhost\Service\Auth\Basic -Value $true
-winrm set winrm/config/service '@{AllowUnencrypted="true"}'
-Set-ExecutionPolicy Unrestricted
-Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
-```
-- Once all this setup is completed, run the playbook using the following:
+- Once all this setup is completed and the static network information is confirmed to be set, run the playbook using the following:
 ```
 ansible-playbook -i ansible/inventory/windows.yml --ask-pass ansible/blue-provision.yml -K
 ```
