@@ -16,3 +16,4 @@
 - [[Milestone 7: Deploying and Post Provisioning of BlueX]]
 - [[Milestone 8: SIEM Installation]]
 - [[Milestone 9: Blue1.local]]
+- [[Milestone 11: FOG]]
